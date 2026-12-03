@@ -1,0 +1,1218 @@
+/* CHMSU SIS - Carlos Hilado Memorial State University Student Information System UI */
+:root {
+    --chmsu-green-950: #00381c;
+    --chmsu-green-900: #006837;
+    --chmsu-green-800: #00552b;
+    --chmsu-green-700: #0d7a43;
+    --chmsu-green-100: #d9f2e4;
+    --chmsu-green-50: #eef9f2;
+    --chmsu-gold-600: #d99b00;
+    --chmsu-gold-500: #fdb813;
+    --chmsu-gold-100: #fff7db;
+
+    --sis-sidebar-bg: #ffffff;
+    --sis-sidebar-dark: #f8f9fb;
+    --sis-sidebar-header: #ffffff;
+
+    --bg-body: #f6f7f9;
+    --bg-card: #ffffff;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --border-color: #e5e7eb;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+    --success: #006837;
+    --success-bg: #dcfce7;
+    --info: #0284c7;
+    --info-bg: #e0f2fe;
+
+    --sidebar-width: 250px;
+    --sidebar-collapsed: 70px;
+    --topbar-height: 60px;
+    --radius: 14px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Source Sans Pro', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: var(--bg-body);
+    color: var(--text-main);
+    font-size: 14px;
+    line-height: 1.48;
+}
+
+a {
+    color: var(--chmsu-green-900);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+.chmsu-seal-svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+/* App Shell */
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* CHMSU SIS Clean White Sidebar (sis-tal.chmsu.edu.ph style) */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--sis-sidebar-bg);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    transition: width 0.22s ease, transform 0.22s ease;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    height: var(--topbar-height);
+    color: var(--text-main);
+}
+.sidebar-brand:hover {
+    text-decoration: none;
+    background: #f9fafb;
+}
+
+.brand-seal-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-text {
+    overflow: hidden;
+    white-space: nowrap;
+}
+.brand-text h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--text-main);
+    line-height: 1.15;
+}
+.brand-text span {
+    display: block;
+    font-size: 11px;
+    color: var(--chmsu-green-900);
+    font-weight: 600;
+}
+
+/* Sidebar User Panel */
+.sidebar-user-panel {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 16px;
+    background: #f8f9fb;
+    border-bottom: 1px solid var(--border-color);
+}
+.sidebar-user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--chmsu-green-900);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.sidebar-user-info {
+    overflow: hidden;
+    white-space: nowrap;
+}
+.sidebar-user-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.sidebar-user-status {
+    font-size: 11px;
+    color: var(--chmsu-green-900);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+    font-weight: 600;
+}
+.online-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16a34a;
+    display: inline-block;
+}
+
+.sidebar-scope-banner {
+    margin: 10px 12px 4px;
+    padding: 9px 12px;
+    background: var(--chmsu-green-50);
+    border: 1px solid #ccebd8;
+    border-radius: 10px;
+}
+.sidebar-scope-banner .scope-program {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--chmsu-green-900);
+    line-height: 1.3;
+}
+.sidebar-scope-banner .scope-sections {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.sidebar.collapsed .brand-text,
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .nav-section-title,
+.sidebar.collapsed .sidebar-footer-text,
+.sidebar.collapsed .sidebar-scope-banner,
+.sidebar.collapsed .sidebar-user-info {
+    display: none;
+}
+.sidebar.collapsed .sidebar-user-panel {
+    justify-content: center;
+    padding: 10px 6px;
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 10px;
+}
+
+.nav-section-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    padding: 10px 10px 4px;
+    font-weight: 700;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    color: #374151;
+    font-weight: 500;
+    font-size: 13.5px;
+    margin-bottom: 2px;
+    transition: background 0.15s, color 0.15s;
+}
+.nav-link:hover {
+    background: #f3f4f6;
+    color: var(--chmsu-green-900);
+    text-decoration: none;
+}
+.nav-link.active {
+    background: var(--chmsu-green-50);
+    color: var(--chmsu-green-900);
+    font-weight: 700;
+}
+.nav-link.active svg {
+    color: var(--chmsu-green-900);
+}
+.nav-link svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.sidebar-footer {
+    padding: 11px 15px;
+    background: #f8f9fb;
+    border-top: 1px solid var(--border-color);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Main Content Wrapper */
+.main-wrapper {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: margin-left 0.22s ease;
+}
+.sidebar.collapsed ~ .main-wrapper {
+    margin-left: var(--sidebar-collapsed);
+}
+
+/* CHMSU SIS Clean White Top Navbar (sis-tal.chmsu.edu.ph style) */
+.topbar {
+    height: var(--topbar-height);
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-btn {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 7px 9px;
+    cursor: pointer;
+    color: #374151;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.icon-btn:hover {
+    background: #f3f4f6;
+}
+
+.topbar-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+    line-height: 1.2;
+}
+.topbar-subtitle {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sis-term-pill {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    color: var(--text-main);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+}
+.sis-scope-pill {
+    background: var(--chmsu-green-50);
+    border: 1px solid #ccebd8;
+    color: var(--chmsu-green-900);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+@media (max-width: 1180px) {
+    .scope-pill-desktop {
+        display: none;
+    }
+}
+
+.notif-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--danger);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+.user-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 10px 3px 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: #f8f9fb;
+}
+.user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--chmsu-green-900);
+    color: #ffffff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+.user-meta {
+    line-height: 1.15;
+}
+.user-meta strong {
+    display: block;
+    font-size: 12px;
+    color: var(--text-main);
+}
+.user-meta span {
+    font-size: 10.5px;
+    color: var(--chmsu-green-900);
+    font-weight: 600;
+}
+
+.btn-sis-logout {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 999px;
+}
+.btn-sis-logout:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+}
+
+/* SIS Breadcrumb Bar */
+.sis-breadcrumb-bar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.sis-breadcrumb-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.sis-breadcrumb-left strong {
+    color: var(--chmsu-green-900);
+}
+.sis-breadcrumb-right {
+    font-weight: 600;
+    color: var(--chmsu-green-800);
+}
+
+/* Page Content */
+.page-content {
+    padding: 20px 22px;
+    flex: 1;
+}
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.page-header h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--chmsu-green-900);
+}
+.page-header p {
+    margin: 2px 0 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* SIS Rounded Cards (sis-tal.chmsu.edu.ph style) */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+}
+.card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #ffffff;
+    border-radius: 16px 16px 0 0;
+}
+.card-header h3 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+.card-body {
+    padding: 18px 20px;
+}
+
+/* Nested CHMSU SIS Program Info Box & Table Box */
+.sis-info-box {
+    background: #f8f9fb;
+    border: 1px solid #eceef2;
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+.sis-info-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--chmsu-green-900);
+    margin-top: 8px;
+}
+.sis-info-label:first-child {
+    margin-top: 0;
+}
+.sis-info-value {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+.sis-table-box {
+    background: #f8f9fb;
+    border: 1px solid #eceef2;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+/* SIS Info-Box KPI Tiles */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 15px 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.kpi-card.gold { border-left: 4px solid var(--chmsu-gold-500); }
+.kpi-card.danger { border-left: 4px solid var(--danger); }
+.kpi-card.warning { border-left: 4px solid var(--warning); }
+.kpi-card.info { border-left: 4px solid var(--info); }
+
+.kpi-label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.kpi-value {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-top: 3px;
+}
+.kpi-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+.kpi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: var(--chmsu-green-900);
+    color: var(--chmsu-gold-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.kpi-card.gold .kpi-icon {
+    background: var(--chmsu-gold-100);
+    color: var(--chmsu-green-900);
+    border: 1px solid var(--chmsu-gold-500);
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Forms & Filters */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--chmsu-gold-500);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+    flex: 1;
+}
+.form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+}
+.form-control {
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text-main);
+    width: 100%;
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--chmsu-green-900);
+    box-shadow: 0 0 0 3px rgba(0, 104, 55, 0.14);
+}
+
+.locked-field {
+    background: #f1f5f9 !important;
+    color: var(--chmsu-green-900) !important;
+    font-weight: 700;
+    cursor: not-allowed;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    text-decoration: none;
+}
+.btn:hover { text-decoration: none; }
+.btn-primary {
+    background: var(--chmsu-green-900);
+    color: #ffffff;
+}
+.btn-primary:hover {
+    background: var(--chmsu-green-800);
+}
+.btn-gold {
+    background: var(--chmsu-gold-500);
+    color: var(--chmsu-green-950);
+    font-weight: 700;
+}
+.btn-gold:hover {
+    background: var(--chmsu-gold-600);
+    color: #fff;
+}
+.btn-outline {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: var(--text-main);
+}
+.btn-outline:hover {
+    background: #f1f5f9;
+}
+.btn-danger {
+    background: var(--danger);
+    color: #ffffff;
+}
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+/* CHMSU SIS Clean Minimalist Tables (sis-tal.chmsu.edu.ph style) */
+.table-responsive {
+    overflow-x: auto;
+}
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+table.data-table th {
+    background: #f8f9fb;
+    color: var(--text-main);
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+table.data-table th a {
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+table.data-table th a:hover {
+    color: var(--chmsu-green-900);
+    text-decoration: none;
+}
+table.data-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #eef0f4;
+    vertical-align: middle;
+}
+table.data-table tbody tr:hover {
+    background: #f8faf9;
+}
+
+/* Badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); }
+.badge-info { background: var(--info-bg); color: var(--info); }
+.badge-neutral { background: #e2e8f0; color: #334155; }
+.badge-gold { background: var(--chmsu-gold-100); color: #784f00; border: 1px solid #f6d365; }
+
+/* SIS Tabs */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 2px solid var(--chmsu-green-900);
+    margin-bottom: 16px;
+}
+.tab-link {
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #475569;
+    background: #e2e8f0;
+    border-radius: 5px 5px 0 0;
+}
+.tab-link:hover {
+    background: #cbd5e1;
+    text-decoration: none;
+}
+.tab-link.active {
+    color: #ffffff;
+    background: var(--chmsu-green-900);
+}
+
+/* Alerts & Notices */
+.alert {
+    padding: 11px 15px;
+    border-radius: 5px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    border-left: 4px solid transparent;
+}
+.alert-success { background: var(--success-bg); color: #14532d; border-left-color: var(--success); }
+.alert-danger { background: var(--danger-bg); color: #991b1b; border-left-color: var(--danger); }
+.alert-warning { background: var(--warning-bg); color: #92400e; border-left-color: var(--warning); }
+.alert-info { background: var(--info-bg); color: #075985; border-left-color: var(--info); }
+
+/* Pagination */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.page-links {
+    display: flex;
+    gap: 4px;
+}
+.page-links a, .page-links span {
+    padding: 5px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #fff;
+}
+.page-links span.active {
+    background: var(--chmsu-green-900);
+    color: #fff;
+    border-color: var(--chmsu-green-900);
+}
+
+/* Modals */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+}
+.modal-backdrop.open {
+    display: flex;
+}
+.modal-box {
+    background: #fff;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+.modal-header {
+    padding: 13px 18px;
+    border-bottom: 3px solid var(--chmsu-gold-500);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--chmsu-green-900);
+    color: #fff;
+}
+.modal-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+.modal-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+}
+.modal-body {
+    padding: 18px;
+    overflow-y: auto;
+}
+
+/* Notification Dropdown */
+.notif-wrapper {
+    position: relative;
+}
+.notif-dropdown {
+    position: absolute;
+    right: 0;
+    top: 42px;
+    width: 340px;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--chmsu-green-900);
+    border-radius: 5px;
+    box-shadow: var(--shadow-md);
+    display: none;
+    z-index: 200;
+}
+.notif-dropdown.open {
+    display: block;
+}
+.notif-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+    color: var(--text-main);
+}
+.notif-item.unread {
+    background: var(--chmsu-green-50);
+}
+
+/* SIS Footer */
+.sis-footer {
+    background: #ffffff;
+    border-top: 1px solid var(--border-color);
+    padding: 11px 22px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* =========================================================
+   CHMSU SIS LOGIN PORTAL UI (pages/login.php)
+   ========================================================= */
+.sis-login-body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0, 104, 55, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(253, 184, 19, 0.14), transparent 45%),
+        linear-gradient(135deg, #e6eee9 0%, #f3f6f4 100%);
+    display: flex;
+    flex-direction: column;
+}
+
+.sis-top-stripe {
+    height: 5px;
+    background: linear-gradient(90deg, var(--chmsu-green-900) 0%, var(--chmsu-green-900) 70%, var(--chmsu-gold-500) 70%, var(--chmsu-gold-500) 100%);
+}
+
+.sis-login-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px;
+}
+
+.sis-login-shell {
+    width: 100%;
+    max-width: 920px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 18px 42px rgba(0, 56, 28, 0.16);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    overflow: hidden;
+    border: 1px solid #d4dfd8;
+}
+
+.sis-login-banner {
+    background: linear-gradient(160deg, #006837 0%, #004d26 65%, #00381c 100%);
+    color: #ffffff;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    border-right: 4px solid var(--chmsu-gold-500);
+}
+
+.sis-banner-seal {
+    margin-bottom: 14px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
+}
+
+.sis-republic {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: #d9f2e4;
+    font-weight: 600;
+}
+
+.sis-univ-name {
+    margin: 6px 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.25;
+    color: #ffffff;
+}
+
+.sis-portal-subtitle {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--chmsu-gold-500);
+}
+
+.sis-gold-divider {
+    width: 64px;
+    height: 3px;
+    background: var(--chmsu-gold-500);
+    border-radius: 2px;
+    margin: 16px auto;
+}
+
+.sis-scope-box {
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(253, 184, 19, 0.4);
+    border-radius: 8px;
+    padding: 14px 16px;
+    width: 100%;
+}
+.sis-scope-dept {
+    font-size: 11.5px;
+    color: #bbf7d0;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+.sis-scope-prog {
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 4px 0 10px;
+}
+.sis-scope-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+.sis-scope-pills span {
+    background: var(--chmsu-gold-500);
+    color: var(--chmsu-green-950);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.sis-banner-footer {
+    margin-top: 20px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.45;
+}
+
+.sis-login-form-pane {
+    padding: 34px 34px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.sis-form-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 8px;
+}
+.sis-form-brand h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--chmsu-green-900);
+    line-height: 1.15;
+}
+.sis-form-brand span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--chmsu-gold-600);
+}
+.sis-signin-hint {
+    margin: 6px 0 18px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.sis-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.sis-input-icon {
+    position: absolute;
+    left: 11px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+.sis-input-group .form-control {
+    padding-left: 35px;
+    height: 38px;
+}
+.sis-pw-toggle {
+    position: absolute;
+    right: 8px;
+    background: transparent;
+    border: none;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--chmsu-green-900);
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+.sis-submit-btn {
+    width: 100%;
+    height: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.sis-demo-box {
+    margin-top: 18px;
+    padding: 11px 12px;
+    background: #f8faf9;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+.sis-demo-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--chmsu-green-900);
+    margin-bottom: 7px;
+}
+.sis-demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.sis-privacy-note {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+/* Chart container */
+.chart-box {
+    position: relative;
+    height: 290px;
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .sis-login-shell {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+    .sis-login-banner {
+        border-right: none;
+        border-bottom: 4px solid var(--chmsu-gold-500);
+        padding: 24px 20px;
+    }
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    .main-wrapper {
+        margin-left: 0 !important;
+    }
+}
+
+/* Print Layout for Official CHMSU SIS Reports */
+@media print {
+    .sidebar, .topbar, .sis-breadcrumb-bar, .sis-footer, .no-print, .filter-bar, .btn, .pagination {
+        display: none !important;
+    }
+    .main-wrapper {
+        margin-left: 0 !important;
+    }
+    .page-content {
+        padding: 0 !important;
+    }
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+    table.data-table th {
+        background: #006837 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .print-header {
+        display: flex !important;
+    }
+}
+.print-header {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    margin-bottom: 18px;
+    border-bottom: 3px double #006837;
+    padding-bottom: 12px;
+}

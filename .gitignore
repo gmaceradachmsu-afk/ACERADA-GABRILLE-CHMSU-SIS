@@ -1,0 +1,10 @@
+# Runtime SQLite files
+database/*.sqlite
+database/*.sqlite-wal
+database/*.sqlite-shm
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
